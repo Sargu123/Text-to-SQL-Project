@@ -1,0 +1,17 @@
+[
+  {
+    "question": "List all customers"
+  },
+  {
+    "question": "Show all orders"
+  },
+  {
+    "question": "How many customers are there?"
+  },
+  {
+    "question": "Show all products with price greater than 100"
+  },
+  {
+    "question": "Show customers from Germany"
+  }
+]

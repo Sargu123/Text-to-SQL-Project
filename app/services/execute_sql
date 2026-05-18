@@ -1,0 +1,31 @@
+from sqlalchemy import text
+
+def execute_sql(db, sql: str):
+
+    try:
+        with db.connect() as conn:
+
+            result = conn.execute(text(sql))
+
+            # SELECT queries only → fetch rows
+            if result.returns_rows:
+                rows = [dict(row._mapping) for row in result.fetchall()]
+                return {
+                    "rows": rows,
+                    "row_count": len(rows),
+                    "status": "success"
+                }
+
+            return {
+                "rows": [],
+                "row_count": 0,
+                "status": "success"
+            }
+
+    except Exception as e:
+
+        return {
+            "rows": [],
+            "status": "failed",
+            "error": str(e)
+        }
